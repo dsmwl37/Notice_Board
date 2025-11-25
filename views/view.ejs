@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title><%= post.title %></title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { width: 80%; margin: 0 auto; border: 1px solid #ddd; padding: 20px; }
+        h1 { border-bottom: 2px solid #333; padding-bottom: 10px; }
+        .meta { font-size: 0.9em; color: #555; margin-bottom: 20px; }
+        .content { min-height: 200px; padding: 10px; border: 1px solid #eee; white-space: pre-wrap; }
+        .actions { margin-top: 20px; }
+        .actions a, .actions button { padding: 8px 15px; margin-right: 10px; text-decoration: none; border: 1px solid #ccc; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><%= post.title %></h1>
+        <div class="meta">
+            작성자: <%= post.author %> | 
+            작성일: <%= post.created_at.toISOString().slice(0, 10) %> | 
+            조회수: <%= post.views %>
+        </div>
+        
+        <div class="content">
+            <%= post.content %>
+        </div>
+
+        <div class="actions">
+            <a href="/">목록으로</a>
+            <a href="/edit/<%= post.id %>">수정</a>
+            
+            <form action="/delete/<%= post.id %>" method="POST" style="display: inline;" onsubmit="return confirm('정말로 삭제하시겠습니까?');">
+                <button type="submit">삭제</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
